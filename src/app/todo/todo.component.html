@@ -1,0 +1,24 @@
+<div class="container color-dark">
+	<div class="col">
+		<p>Add a new todo</p>
+	</div>
+	<div class="col">
+		<p>Your todos ({{pendingCount}} pending, {{completedCount}} done)</p>
+	</div>
+</div>
+<div class="container color-light" [@todos]="todoItems.length">
+	<div class="col">
+		<p class="sm">Use this form to add a new todo item. Stay organized and get things done.</p>
+		<form (submit)="addTodo(); $event.preventDefault()">
+			<input type="text" class="txt" name="todoText" placeholder="What needs to be done?" [(ngModel)]="todoText">
+			<input type="submit" class="btn" [value]="btnText">
+		</form>
+	</div>
+	<div class="col">
+		<div class="todo-item" *ngFor="let todo of todoItems; let i = index"
+			[class.completed]="todo.completed">
+			<span class="todo-text" (click)="toggleComplete(i)">{{ todo.text }}</span>
+			<span class="todo-remove" (click)="removeTodo(i)">&times;</span>
+		</div>
+	</div>
+</div>
